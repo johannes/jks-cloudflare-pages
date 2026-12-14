@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jsk-cloudflare-pages"
+version = "0.1.0"
+description = "Deploy a static site to Cloudflare Pages by direct upload, without Node.js or Wrangler."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Johannes Schlüter" }]
+keywords = ["cloudflare", "pages", "deploy", "static-site"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+    "Typing :: Typed",
+]
+dependencies = ["requests", "blake3"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/jschlueter/trainstopper/tree/main/libs/jsk-cloudflare-pages"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jsk_cloudflare_pages = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
