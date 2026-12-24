@@ -1,5 +1,8 @@
 # jks-cloudflare-pages
 
+[![CI](https://github.com/johannes/jks-cloudflare-pages/actions/workflows/ci.yml/badge.svg)](https://github.com/johannes/jks-cloudflare-pages/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/jks-cloudflare-pages)](https://pypi.org/project/jks-cloudflare-pages/)
+
 Deploy a static site to **Cloudflare Pages** by direct upload from Python, without Node.js or Wrangler.
 
 This is **not an official Cloudflare client** and covers Pages deployment only. Depends only on
