@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- No changes to the API or behaviour.
+- CI: the macOS job is optional. Its failure does not fail CI, and releases no longer wait for a
+  macOS runner.
+
 ## 0.2.0
 
 - Status is now beta (was alpha). No changes to the API or behaviour since 0.1.0.

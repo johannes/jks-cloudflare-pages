@@ -17,6 +17,8 @@ concurrency:
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
+    with:
+      release: true
 
   publish:
     name: Publish to PyPI

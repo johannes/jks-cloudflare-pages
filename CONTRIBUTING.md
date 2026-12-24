@@ -34,7 +34,7 @@ Releases are published by GitHub Actions (`.github/workflows/release.yml`) with 
 2. Commit and push to `main`, and wait for CI to pass.
 3. `git tag -a vX.Y.Z -m "jks-cloudflare-pages X.Y.Z" && git push origin vX.Y.Z`
 
-The release workflow then runs CI again, checks that the tag matches the package version, uploads
+The release workflow then runs CI again (without the optional macOS job), checks that the tag matches the package version, uploads
 to PyPI (with attestations) and creates a GitHub release with the distributions, using the
 CHANGELOG section as release notes. A version on PyPI can never be uploaded again, so a mistake
 means a new version.
