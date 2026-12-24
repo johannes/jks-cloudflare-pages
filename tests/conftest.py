@@ -1,7 +1,7 @@
 import pytest
 
-from jsk_cloudflare_pages import PagesDeployer
-from jsk_cloudflare_pages.testing import FakePagesServer
+from jks_cloudflare_pages import PagesDeployer
+from jks_cloudflare_pages.testing import FakePagesServer
 
 
 @pytest.fixture

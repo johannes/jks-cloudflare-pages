@@ -1,4 +1,4 @@
-# jsk-cloudflare-pages
+# jks-cloudflare-pages
 
 Deploy a static site to **Cloudflare Pages** by direct upload from Python, without Node.js or Wrangler.
 
@@ -13,7 +13,7 @@ This is **not an official Cloudflare client** and covers Pages deployment only. 
 ## Installation
 
 ```sh
-pip install git+https://github.com/johannes/jsk-cloudflare-pages.git
+pip install jks-cloudflare-pages
 ```
 
 Requires Python 3.10 or newer.
@@ -58,7 +58,7 @@ Notes:
 ## Usage
 
 ```python
-from jsk_cloudflare_pages import PagesDeployer, PagesFile, files_from_directory
+from jks_cloudflare_pages import PagesDeployer, PagesFile, files_from_directory
 
 deployer = PagesDeployer(api_token, account_id, "my-project")
 deployer.check_access()        # optional: fails early on a bad token, account or project
@@ -92,7 +92,7 @@ All derive from `PagesError` with `step` (`validate`, `upload-token`, `check-mis
 ## Testing without Cloudflare
 
 ```python
-from jsk_cloudflare_pages.testing import FakePagesServer
+from jks_cloudflare_pages.testing import FakePagesServer
 
 with FakePagesServer(token="t") as server:
     PagesDeployer("t", "acc", "proj", base_url=server.base_url).deploy(files)
@@ -108,4 +108,4 @@ Failure injection: `fail_next(path_suffix, status, times)`, `expire_jwt_after(n)
 pip install -e '.[test]' && python -m pytest tests
 ```
 
-MIT licence.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). MIT licence.

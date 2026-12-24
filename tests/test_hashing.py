@@ -3,7 +3,7 @@ import io
 
 import blake3
 
-from jsk_cloudflare_pages import page_hash
+from jks_cloudflare_pages import page_hash
 
 
 def reference(content: bytes, ext: str) -> str:

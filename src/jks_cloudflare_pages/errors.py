@@ -1,4 +1,4 @@
-"""Errors raised by jsk_cloudflare_pages. All carry the step of the deployment that failed."""
+"""Errors raised by jks_cloudflare_pages. All carry the step of the deployment that failed."""
 from __future__ import annotations
 
 STEPS = ("validate", "upload-token", "check-missing", "upload", "upsert-hashes", "create-deployment")

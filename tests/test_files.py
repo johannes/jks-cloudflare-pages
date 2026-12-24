@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from jsk_cloudflare_pages import PagesFile, files_from_directory, page_hash
-from jsk_cloudflare_pages.files import guess_content_type
+from jks_cloudflare_pages import PagesFile, files_from_directory, page_hash
+from jks_cloudflare_pages.files import guess_content_type
 
 
 def test_directory_skips_symlinks_dsstore_git_node_modules_functions_worker(tmp_path):

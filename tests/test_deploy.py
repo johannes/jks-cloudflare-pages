@@ -3,9 +3,9 @@ import threading
 
 import pytest
 
-from jsk_cloudflare_pages import (ApiError, AuthenticationError, LimitError, PagesDeployer, PagesFile,
+from jks_cloudflare_pages import (ApiError, AuthenticationError, LimitError, PagesDeployer, PagesFile,
                                   ProjectNotFoundError, TransportError, page_hash)
-from jsk_cloudflare_pages import deployer as deployer_module
+from jks_cloudflare_pages import deployer as deployer_module
 
 
 def site(**extra):
@@ -126,7 +126,7 @@ def test_gives_up_after_max_attempts_with_transport_or_api_error(server, make_de
 
 
 def test_network_failure_raises_transport_error():
-    from jsk_cloudflare_pages import PagesDeployer
+    from jks_cloudflare_pages import PagesDeployer
     d = PagesDeployer("t", "acc", "proj", base_url="http://127.0.0.1:1", max_attempts=2, sleep=lambda s: None, timeout=1)
     with pytest.raises(TransportError) as exc:
         d.check_access()
@@ -180,7 +180,7 @@ def test_progress_callback_reports_steps(server, make_deployer):
 
 
 def test_empty_configuration_is_rejected():
-    from jsk_cloudflare_pages import ConfigurationError
+    from jks_cloudflare_pages import ConfigurationError
     with pytest.raises(ConfigurationError):
         PagesDeployer("", "acc", "proj")
     assert "secret" not in repr(PagesDeployer("secret", "acc", "proj"))

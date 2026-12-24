@@ -1,2 +1,4 @@
 include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
 include tests/*.py

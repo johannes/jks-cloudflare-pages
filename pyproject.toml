@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "jsk-cloudflare-pages"
+name = "jks-cloudflare-pages"
 version = "0.1.0"
 description = "Deploy a static site to Cloudflare Pages by direct upload, without Node.js or Wrangler."
 readme = "README.md"
@@ -15,25 +15,33 @@ keywords = ["cloudflare", "pages", "deploy", "static-site"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
     "Topic :: Software Development :: Build Tools",
     "Typing :: Typed",
 ]
-dependencies = ["requests", "blake3"]
+dependencies = ["requests>=2.28", "blake3>=0.3"]
 
 [project.optional-dependencies]
 test = ["pytest", "tomli; python_version < '3.11'"]
 
 [project.urls]
-Homepage = "https://github.com/johannes/jsk-cloudflare-pages"
-Issues = "https://github.com/johannes/jsk-cloudflare-pages/issues"
-Changelog = "https://github.com/johannes/jsk-cloudflare-pages/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/johannes/jks-cloudflare-pages"
+Issues = "https://github.com/johannes/jks-cloudflare-pages/issues"
+Changelog = "https://github.com/johannes/jks-cloudflare-pages/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-jsk_cloudflare_pages = ["py.typed"]
+jks_cloudflare_pages = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
