@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Status is now beta (was alpha). No changes to the API or behaviour since 0.1.0.
+- Releases are built and published by GitHub Actions with PyPI Trusted Publishing, with
+  attestations; CI tests Python 3.10 to 3.14 on Linux, macOS and Windows, and the oldest supported
+  `requests` and `blake3`.
+
 ## 0.1.0
 
 - First version: deploy a set of files to a Cloudflare Pages project by direct upload (upload token,

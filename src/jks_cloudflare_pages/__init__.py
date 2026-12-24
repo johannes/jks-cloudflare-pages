@@ -8,7 +8,7 @@ from .errors import (ApiError, AuthenticationError, ConfigurationError, LimitErr
 from .files import DEFAULT_IGNORE, PagesFile, files_from_directory
 from .hashing import page_hash
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = ["ApiError", "AuthenticationError", "ConfigurationError", "DEFAULT_IGNORE", "DeployResult",
            "LimitError", "PagesDeployer", "PagesError", "PagesFile", "ProjectNotFoundError",
