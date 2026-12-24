@@ -10,6 +10,51 @@ This is **not an official Cloudflare client** and covers Pages deployment only. 
 > Wrangler 4.14.4 (`src/pages/upload.tsx`, `src/pages/hash.ts`) and can change without notice. They
 > all live in `deployer.py`, and errors name the failing step.
 
+## Installation
+
+```sh
+pip install git+https://github.com/johannes/jsk-cloudflare-pages.git
+```
+
+Requires Python 3.10 or newer.
+
+## Credentials and token requirements
+
+`PagesDeployer` needs three values:
+
+| Value | Where to find it |
+|---|---|
+| `account_id` | Cloudflare dashboard → *Workers & Pages* → right-hand sidebar, or the 32-character hex ID in the dashboard URL |
+| `project_name` | The Pages project's name (the `<name>` in `<name>.pages.dev`) |
+| `api_token` | An API token created under *My Profile → API Tokens → Create Token → Custom token* |
+
+The API token needs exactly one permission:
+
+| Scope | Resource | Access |
+|---|---|---|
+| Account | Cloudflare Pages | **Edit** |
+
+Under *Account Resources*, limit it to the one account that holds the project. No zone permissions are
+needed, and neither is *Workers Scripts* (Pages Functions are not supported).
+
+Notes:
+
+- **Only API tokens work.** The legacy *Global API Key* (sent as `X-Auth-Key`/`X-Auth-Email`) does not:
+  the library always sends `Authorization: Bearer <token>`.
+- **The project must exist.** The library does not create projects. Create it once in the dashboard
+  (*Workers & Pages → Create → Pages → Direct Upload*) or with `wrangler pages project create`. An
+  unknown account or project raises `ProjectNotFoundError`. A token that is missing, expired or lacks
+  the permission raises `AuthenticationError`.
+- **The token is account-wide for Pages.** Cloudflare's Pages permission cannot be limited to one
+  project, so the token can deploy to, change and delete *every* Pages project in that account. Treat
+  it as a deploy secret: keep it in an environment variable or secret store, not in the repository.
+  Consider setting a *TTL* and *Client IP Address Filtering* on the token.
+- The API token is used only for the first call (fetching a short-lived upload JWT) and the last one
+  (creating the deployment). The asset uploads in between use the JWT. When the JWT expires mid-deploy,
+  the library fetches a new one once with the API token.
+- `deployer.check_access()` checks token, account and project without uploading anything, so it is a
+  good way to test a new token.
+
 ## Usage
 
 ```python

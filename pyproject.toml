@@ -22,10 +22,12 @@ classifiers = [
 dependencies = ["requests", "blake3"]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "tomli; python_version < '3.11'"]
 
 [project.urls]
-Homepage = "https://github.com/jschlueter/trainstopper/tree/main/libs/jsk-cloudflare-pages"
+Homepage = "https://github.com/johannes/jsk-cloudflare-pages"
+Issues = "https://github.com/johannes/jsk-cloudflare-pages/issues"
+Changelog = "https://github.com/johannes/jsk-cloudflare-pages/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
